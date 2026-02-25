@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Translator</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .container {
+        width: 420px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        color: white;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    label {
+        font-size: 14px;
+        margin-top: 10px;
+        display: block;
+    }
+
+    select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    select {
+        cursor: pointer;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border-radius: 8px;
+        border: none;
+        background: #00c9a7;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background: #00a884;
+        transform: scale(1.05);
+    }
+
+    #outputText {
+        background: rgba(255, 255, 255, 0.3);
+        color: white;
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            width: 90%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🌍 Language Translator</h2>
+
+    <label>Select Source Language:</label>
+    <select id="sourceLang">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="te">Telugu</option>
+        <option value="fr">French</option>
+        <option value="es">Spanish</option>
+    </select>
+
+    <label>Select Target Language:</label>
+    <select id="targetLang">
+        <option value="hi">Hindi</option>
+        <option value="en">English</option>
+        <option value="te">Telugu</option>
+        <option value="fr">French</option>
+        <option value="es">Spanish</option>
+    </select>
+
+    <label>Enter Text:</label>
+    <textarea id="inputText" rows="4" placeholder="Type text here..."></textarea>
+
+    <button onclick="translateText()">Translate</button>
+
+    <label>Translated Text:</label>
+    <textarea id="outputText" rows="4" readonly></textarea>
+</div>
+
+<script>
+function translateText() {
+    const sourceLang = document.getElementById("sourceLang").value;
+    const targetLang = document.getElementById("targetLang").value;
+    const inputText = document.getElementById("inputText").value;
+
+    if (inputText.trim() === "") {
+        alert("Please enter text to translate!");
+        return;
+    }
+
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(inputText)}&langpair=${sourceLang}|${targetLang}`;
+
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("outputText").value = data.responseData.translatedText;
+        })
+        .catch(error => {
+            alert("Translation failed!");
+            console.error(error);
+        });
+}
+</script>
+
+</body>
+</html>
